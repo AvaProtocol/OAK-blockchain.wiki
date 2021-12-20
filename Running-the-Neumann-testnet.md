@@ -35,12 +35,12 @@ An important warning. If you build this project on a mac M1 chip it will not be 
 
 ## Create the chainspec
 
-Before you can launch the parachain you will need to create your chainspec. We will generate our chainspec from `node/src/chain_spec.rs`. 
-In our launch we are using the chainspec with the id `neumann`. This is where you would change the genesis state for your parachain. You will want to make the following changes to the spec.
+Before you can launch the parachain you will need to create your chainspec. You will generate the chainspec from `node/src/chain_spec.rs`. 
+In our launch we are using the chainspec with the id `neumann`. This is where you will change the genesis state for your parachain. You will want to make the following changes to the spec.
 
-1. Update Sudo to be your account
+1. Update Sudo to your account
 2. Update the endowed accounts to accounts you and your team own
-3. Create your own accounts for the invulnerables. Please note you need as many of these accounts as the number of collators you want to run -> use [subkey](https://docs.substrate.io/v3/tools/subkey/#generating-keys) to generate the accounts 
+3. Create your own accounts for the invulnerables. Please note you need as many of these accounts as the number of initial collators you want to run -> use [subkey](https://docs.substrate.io/v3/tools/subkey/#generating-keys) to generate the accounts 
 
 Once you are done editing the chainspec run the following commands.
 
@@ -53,7 +53,7 @@ This will create a new chainspec in json format for your chain.
 
 ## Generate the genesis state and wasm
 
-Now that you are done changing the source code you can run the following commands to generate the genesis state and wasm. It is worth noting we have to pass in our chain to the `export-genesis-state` command the chainspec will change the genesis state.
+Now that you are done changing the source code you can run the following commands to generate the genesis state and wasm. It is worth noting we have to pass in our chain to the `export-genesis-state` command as the chainspec will change the genesis state.
 
 ```bash
 # Export genesis state
@@ -65,7 +65,7 @@ Now that you are done changing the source code you can run the following command
 
 ## Create your image
 
-Your last step of prep work is to create an image containing your latest substrate executable. Please follow the steps [here](https://github.com/OAK-Foundation/task-internal/wiki/Docker). 
+Your last step of prep work is to create an image containing your latest substrate executable. Please follow the steps [here](https://github.com/OAK-Foundation/task-internal/wiki/Docker). Of course you will want to use your own docker repository.
 
 
 ### Using the onf-ui (OnFinality) to spin up a parachain chain
@@ -79,7 +79,7 @@ We prefer to use the UI to spin up the parachain as you have better control over
 3. For the first screen
     * Input your display name
     * Protocol = `Polkadot Parachain`
-    * Input the docker repository where you saved your image
+    * Input the docker repository where you saved your image, and pick the image you want to use (as a warning it can take a while for a newly pushed image to show up here)
 4. For the "Full Node" add the following
     * Parachain Arguments
         * --parachain-id = 2000
@@ -109,5 +109,25 @@ Launch a dedicated node on the network. It should be a "Full Node". We usually u
 
 Once the bootnode is fully up go and get it's P2P address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators.
 
-### Hook up the parachain
+## Setup keys in your parachain nodes
 
+Earlier we created some new accounts for the invulnerables in the chainspec. These accounts are used by aura in order to achieve consensus. In order for these accounts to actually be used we need to insert the keys for those accounts into the chain. To do this you need to make an RPC call to each node in your parachain. See below for more information on the RPC call.
+
+* Endpoint: `author` -> `insertKey`
+* `keyType`: aura
+* `suri`: <the secret phrase for the account>
+* `publicKey`: <the public key (SS58)>
+
+Once you have activated an account for each node you are good to go!
+
+### Register your parachain
+
+The first thing you need to do is create a parachain slot for `2000`. This just means going to the `Network -> Parachains -> Parathreads` and clicking on the `+ ParaId` button. Once you reserve the `2000` paraId you can register your parachain.
+
+There are two ways to register your parachain.
+
+# Short term registration
+If you are just going to use this testnet for a day you can use `Developer -> Sudo -> paraSudoWrapper.sudoScheduleParaInitialize`. This will register your parachain with the relay chain for a day. Then it will revert to a parathread.
+
+# Longer term registration
+If you plan on using this testnet for any real amount of time you will want to create a parathread then force a lease. In order to do this first create a new parathread for your blockchain. Once this is done we will use `Developer -> Sudo -> slots.forceLease` to register your parachain for however long you wish.
