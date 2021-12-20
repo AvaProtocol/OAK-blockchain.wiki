@@ -126,8 +126,8 @@ The first thing you need to do is create a parachain slot for `2000`. This just 
 
 There are two ways to register your parachain.
 
-# Short term registration
+#### Short term registration
 If you are just going to use this testnet for a day you can use `Developer -> Sudo -> paraSudoWrapper.sudoScheduleParaInitialize`. This will register your parachain with the relay chain for a day. Then it will revert to a parathread.
 
-# Longer term registration
+#### Longer term registration
 If you plan on using this testnet for any real amount of time you will want to create a parathread then force a lease. In order to do this first create a new parathread for your blockchain. Once this is done we will use `Developer -> Sudo -> slots.forceLease` to register your parachain for however long you wish.
