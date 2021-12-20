@@ -36,24 +36,28 @@ An important warning. If you build this project on a mac M1 chip it will not be 
 ## Create the chainspec
 
 Before you can launch the parachain you will need to create your chainspec. We will generate our chainspec from `node/src/chain_spec.rs`. 
-In our launch we are using the chainspec with the id `neumann`. This is where you would change the genesis state for your parachain. In the 
-`neumann_staging_testnet_config` we are using accounts that belong to members of the OAK Network. You might want to change these.
+In our launch we are using the chainspec with the id `neumann`. This is where you would change the genesis state for your parachain. You will want to make the following changes to the spec.
+
+1. Update Sudo to be your account
+2. Update the endowed accounts to accounts you and your team own
+3. Create your own accounts for the invulnerables. Please note you need as many of these accounts as the number of collators you want to run -> use [subkey](https://docs.substrate.io/v3/tools/subkey/#generating-keys) to generate the accounts 
+
 Once you are done editing the chainspec run the following commands.
 
 ```bash
 cargo build --release 
-./target/release/neumann-collator build-spec --disable-default-bootnode --chain=neumann-staging > resources/neumann.json
+./target/release/neumann-collator build-spec --disable-default-bootnode --chain=neumann-staging --raw > resources/neumann.json
 ```
 
 This will create a new chainspec in json format for your chain.
 
 ## Generate the genesis state and wasm
 
-Now that you are done changing the source code you can run the following commands to generate the genesis state and wasm.
+Now that you are done changing the source code you can run the following commands to generate the genesis state and wasm. It is worth noting we have to pass in our chain to the `export-genesis-state` command the chainspec will change the genesis state.
 
 ```bash
 # Export genesis state
-./target/release/neumann-collator export-genesis-state > genesis-state
+./target/release/neumann-collator export-genesis-state --chain=neumann-staging > genesis-state
 
 # Export genesis wasm
 ./target/release/neumann-collator export-genesis-wasm > genesis-wasm
@@ -74,10 +78,11 @@ We prefer to use the UI to spin up the parachain as you have better control over
 2. Click on "Create Network Spec"
 3. For the first screen
     * Input your display name
-    * Protocal = `Polkadot Parachain`
+    * Protocol = `Polkadot Parachain`
     * Input the docker repository where you saved your image
 4. For the "Full Node" add the following
     * Parachain Arguments
+        * --parachain-id = 2000
         * --force-authoring
         * --chain -> upload your chainspec file
     * Relaychain Arguments
@@ -86,15 +91,15 @@ We prefer to use the UI to spin up the parachain as you have better control over
         * --bootnodes -> you saved this earlier from the relay chain launch
 5. For the "Collator" node add the following
     * Parachain Arguments
-        * --parachain-id
+        * --parachain-id = 2000
         * --force-authoring
         * --chain -> upload your chainspec file
         * --collator
+        * remove the --validator param
     * Relaychain Arguments
         * --execution = wasm
         * --chain -> upload the relay chain spec
         * --bootnodes -> you saved this earlier from the relay chain launch
-6. After you launch it go back in and edit the "Collator Node" spec to remove the `--validator` param
 
 ## Lauch the bootnode
 
@@ -102,6 +107,7 @@ Launch a dedicated node on the network. It should be a "Full Node". We usually u
 
 ## Launch the collators
 
-Once the bootnode is fully up go and get it's P2P address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch whatever collators you want.
+Once the bootnode is fully up go and get it's P2P address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators.
 
 ### Hook up the parachain
+
