@@ -107,7 +107,7 @@ Launch a dedicated node on the network. It should be a "Full Node". We usually u
 
 ## Launch the collators
 
-Once the bootnode is fully up go and get it's P2P address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators.
+Once the bootnode is fully up go and get it's P2P address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators. Under the parachain arguments in step 3 of launching a dedicated collator node, in the extra args section add `--bootnodes = /dns4/...`
 
 ## Setup keys in your parachain nodes
 
