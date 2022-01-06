@@ -63,6 +63,14 @@ Now that you are done changing the source code you can run the following command
 ./target/release/neumann-collator export-genesis-wasm > genesis-wasm
 ```
 
+## Copy chain spec + genesis files to your local (Optional)
+
+For example, 
+```bash
+~/code/neumann-launch-01052022
+➞  scp user@1234.1234.12:~/OAK-blockchain/genesis-state genesis-state 
+```
+
 ## Create your image
 
 Your last step of prep work is to create an image containing your latest substrate executable. Please follow the steps [here](https://github.com/OAK-Foundation/task-internal/wiki/Docker). Of course you will want to use your own docker repository.
