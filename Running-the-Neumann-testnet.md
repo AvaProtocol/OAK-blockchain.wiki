@@ -61,6 +61,9 @@ Now that you are done changing the source code you can run the following command
 
 # Export genesis wasm
 ./target/release/neumann-collator export-genesis-wasm > genesis-wasm
+
+# (optional) Using docker
+docker run -it oaknetwork/neumann:X.Y.Z export-genesis-state > genesis-state
 ```
 
 ## Copy chain spec + genesis files to your local (Optional)
