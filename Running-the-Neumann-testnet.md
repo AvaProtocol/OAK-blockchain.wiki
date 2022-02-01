@@ -79,7 +79,7 @@ For example,
 Your last step of prep work is to create an image containing your latest substrate executable. Please follow the steps [here](https://github.com/OAK-Foundation/task-internal/wiki/Docker). Of course you will want to use your own docker repository.
 
 
-### Using the onf-ui (OnFinality) to spin up a parachain chain
+### Using the onf-ui (OnFinality) to spin up a parachain
 
 We prefer to use the UI to spin up the parachain as you have better control over the chain's parameters.
 
@@ -106,6 +106,7 @@ We prefer to use the UI to spin up the parachain as you have better control over
         * --force-authoring
         * --chain -> upload your chainspec file
         * --collator
+        * --bootnodes -> `FILL_ME_IN`
         * remove the --validator param
     * Relaychain Arguments
         * --execution = wasm
@@ -118,7 +119,7 @@ Launch a dedicated node on the network. It should be a "Full Node". We usually u
 
 ## Launch the collators
 
-Once the bootnode is fully up go and get it's "P2P Relay" address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators. Under the parachain arguments in step 3 of launching a dedicated collator node, add this address in place of `_FILL_ME_IN_`
+Once the bootnode is fully up go and get it's "P2P Relay" address. You will need to update the "collator" spec for your network to reference your parachain bootnode. After the spec is updated you can launch your collators. Under the parachain arguments in step 3 of launching a dedicated collator node, add this address in place of `FILL_ME_IN`
 
 ## Setup keys in your parachain nodes
 
