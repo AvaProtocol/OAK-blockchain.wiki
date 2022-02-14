@@ -16,3 +16,4 @@ Using a given wallet (let's call this the "collator wallet") with enough for the
 ## How to leave
 Using the same registered collator wallet:
 1. Extrinsic: call `collatorSelection` > `leaveIntent()`
+2. Wait till the (6 hour) session ends, and monitor that your collator address is no longer producing blocks.
