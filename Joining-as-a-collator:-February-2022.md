@@ -1,3 +1,5 @@
+[Neumann Testnet](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fneumann.api.onfinality.io%2Fpublic-ws#/explorer)
+
 ## Pre-requisites
 - Please send your wallet address ("collator wallet") to the OAK team so that they can distribute the correct number of tokens for the bond.
 - Confirm the receipt of seed amount.
