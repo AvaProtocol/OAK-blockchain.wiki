@@ -6,9 +6,12 @@
 
 ## How to join
 Using a given wallet (let's call this the "collator wallet") with enough for the candidacy bond above:
+
+_From the collator's node (ie, not the full/bootnode api):_
 1. Infra: Spin up a collator based on network specs & wait for the blocks to sync to the latest. e.g. grab neumann.json + 4 units @ 100GB of storage.
 2. RPC: Connect to the new collator rpc endpoint. Call RPC `author.rotateKeys`. It should return a 0x string.
-3. RPC: Call RPC `session.setkey` to set the "collator wallet's" public key.
+3. RPC: Call RPC `author.insert key` to set the "collator wallet's" public key.
+_From the bootnode:_
 3. Extrinsic: Call `session.setKeys` extrinsic, Pass rotateKeys as keys param. Pass 0x0 as proof param. (Use non-sudo account)
 4. Call `collatorSelection.registerAsCandidate` extrinsic.
 5. Send the public address for your collator to the OAK team to be monitored. New session in NEU starts every 6 hours.
