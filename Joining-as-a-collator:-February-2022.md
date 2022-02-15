@@ -12,10 +12,19 @@ _From the collator's node (ie, not the full/bootnode api):_
 2. RPC: Connect to the new collator rpc endpoint. Call RPC `author.rotateKeys`. It should return a 0x string.
 3. RPC: Call RPC `author.insert key` to set the "collator wallet's" public key.
 
-_From the bootnode:_
+_From the [bootnode:](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fneumann.api.onfinality.io%2Fpublic-ws#/extrinsics)_
+
 4. Extrinsic: Call `session.setKeys` extrinsic, Pass rotateKeys as keys param. Pass 0x0 as proof param. (Use non-sudo account)
+e.g.
+```bash
+keys: 0x3ce1db7cf34b72d75cf628fh349bfuoi382be4e717d66d254a3b160231235
+proof: 0x0
+```
+
 5. Call `collatorSelection.registerAsCandidate` extrinsic.
+
 6. Send the public address for your collator to the OAK team to be monitored. New session in NEU starts every 6 hours.
+
 
 ## How to leave
 Using the same registered collator wallet:
