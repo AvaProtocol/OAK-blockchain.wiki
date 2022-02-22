@@ -21,7 +21,7 @@ keys: 0x3ce1db7cf34b72d75cf628fh349bfuoi382be4e717d66d254a3b160231235
 proof: 0x0
 ```
 
-5. Extrinsic: Call `collatorSelection.registerAsCandidate` extrinsic.
+5. Extrinsic: Call `collatorSelection.registerAsCandidate` extrinsic. Current bond is `10000000000000000`
 
 6. Send the public address for your collator to the OAK team to be monitored. New session in NEU starts every 6 hours.
 
