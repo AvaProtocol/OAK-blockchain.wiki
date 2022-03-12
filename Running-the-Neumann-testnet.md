@@ -131,7 +131,7 @@ Earlier we created some new accounts for the invulnerables in the chainspec. The
 
 * Endpoint: `author` -> `insertKey`
 * `keyType`: aura
-* `suri`: `<the secret phrase for the account>`
+* `suri`: `<the secret phrase(12/24 word mneumonic seed) for the account>`
 * `publicKey`: `<the public key (hex)>`
 
 Once you have activated an account for each node you are good to go!
