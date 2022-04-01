@@ -16,6 +16,9 @@
     "/dns/kusama-bootnode-1.paritytech.net/tcp/30333/p2p/12D3KooWQKqane1SqWJNWMQkbia9qiMWXkcHtAdfW5eVF8hbwEDw"
 ```
 
+### Prep
+* Grab binary and chain_spec files from: https://github.com/OAK-Foundation/OAK-blockchain/releases/download/v1.2.7.2/turing-latest.zip
+
 ### Start Command
 ```bash
 oak-collator \
