@@ -18,6 +18,14 @@
 
 ### Prep
 * Grab binary and chain_spec files from: https://github.com/OAK-Foundation/OAK-blockchain/releases/download/v1.2.7.2/turing-latest.zip
+* At a minimum, machine specs:
+```
+Location: TBD
+CPU: 16 cores & 64GB Memory
+Machine type: 2386 / AMD
+RAM: 16GB
+Storage: 500GB
+```
 
 ### Start Command
 ```bash
