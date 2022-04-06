@@ -62,15 +62,15 @@ You are missing the types.json file in the developer settings of the console.
 
 # 7
 Bootnode with peer id … is on a different chain (our genesis: 0x… theirs: 0x…)
-If you compiled the reef-node binary older than v3.0.1 then you will have to initialize the chain with the chain spec file, since the WASM builds are not deterministic. Just do --chain chain_spec_mainnet_raw.json.
+If you compiled the node binary older than v3.0.1 then you will have to initialize the chain with the chain spec file, since the WASM builds are not deterministic. Just do --chain chain_spec_mainnet_raw.json.
 
-The new Reef node has genesis bytecode embedded and no longer needs manual imports of the chain spec file.
+The new node has genesis bytecode embedded and no longer needs manual imports of the chain spec file.
 https://github.com/paritytech/substrate/pull/10550
 
 
 # 8
 Error: Service(Keystore(Io(Os { code: 13, kind: PermissionDenied, message: “Permission denied” })))
-Make sure --base-path is set to a folder you have appropriate permissions for. Either update the permissions of your account to access /reef/validator (documentation default) or change --base-path to somewhere else (ie. your home folder).
+Make sure --base-path is set to a folder you have appropriate permissions for. Either update the permissions of your account to access the validator folder (documentation default) or change --base-path to somewhere else (ie. your home folder).
 
 # 9
 Weird database errors
