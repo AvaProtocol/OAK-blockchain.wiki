@@ -28,7 +28,7 @@ If you are releasing new features, i.e. a runtime upgrade, then you need to do t
 
 # Substrate Versions Help
 
-`
+```
 	/// `authoring_version` is the version of the authorship interface. An authoring node
 	/// will not attempt to author blocks unless this is equal to its native runtime.
 	pub authoring_version: u32,
@@ -60,4 +60,4 @@ If you are releasing new features, i.e. a runtime upgrade, then you need to do t
 	/// Version of the state implementation used by this runtime.
 	/// Use of an incorrect version is consensus breaking.
 	pub state_version: u8,
-`
+```
