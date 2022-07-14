@@ -1,4 +1,4 @@
-*Disclaimer: This API is a work in-progress, not yet live, and subject to change*
+*Disclaimer: This API is not yet live and subject to change*
 
 Dotsama blockchains that use the parachain-staking pallet deposit rewards into the delegator's wallet at the beginning of every round. Currently in the Dotsama ecosystem, parachain stakers that want to maximize their gains have to manually increase the size of their delegation each time they receive a staking reward. The Turing blockchain allows delegators to auto-compound their stake on a fixed schedule without risking their private key or having to run their own infrastructure.
 
