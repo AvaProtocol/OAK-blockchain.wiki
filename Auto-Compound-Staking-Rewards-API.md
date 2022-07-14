@@ -9,7 +9,9 @@ This extrinsic schedules a task that increases a delegator's stake based on conf
 ![](https://i.imgur.com/gRkNuDi.png)
 
 Module: **AutomationTime**
+
 Method: **scheduleAutoCompoundDelegatedStakeTask**
+
 Args:
 - **executionTime**: A unix timestamp (to the nearest hour); when the task should run for the first time.
 - **frequency**: An integer number of seconds (to the nearest hour); how often the wallet balance should be auto compounded.
@@ -37,7 +39,9 @@ Errors can occur both at the time of initial scheduling and when the task is exe
 The Turing blockchain exposes a rpc endpoint that allows developers to query a user's scheduled auto compounding tasks.
 
 Module: **AutomationTime**
+
 Method: **getScheduledAutoCompoundDelegatedStakeTasks**
+
 Args:
 - **accountId**: The user's ss58 encoded account id
 
@@ -72,7 +76,9 @@ Active auto-compounding tasks can be cancelled by submitting an extrinsic to the
 ![](https://i.imgur.com/nwy5Eko.png)
 
 Module: **AutomationTime**
+
 Method: **cancelTask**
+
 Args:
 - **taskId**: Id of the task to cancel
 
