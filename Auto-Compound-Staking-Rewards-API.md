@@ -91,3 +91,26 @@ When a task is successfully cancelled the websocket will return a success respon
 ### Error Handling
 
 On error the websocket will return a response that includes a dispatch error of either: `TaskDoesNotExist` or `NotTaskOwner`.
+
+## Querying for an Optimal Auto-Compounding Time
+
+An RPC call is provided to perform a calculation to provide the period of time in days that maximizes APY given a user's principal and target collator.  Access to this RPC via API is not currently available in the UI but can be called manually.
+
+Module: *AutomationTime*
+Method: *calculateOptimalAutostaking*
+Args:
+* *principal*: An integer balance (in Planck); the initial balance a user wishes to stake.
+* *collator*: The account id of the target collator
+Results:
+* *period*: An integer number of days; how often restaking is optimal for the given parameters 
+* *apy*: A decimal APY.
+Example Response:
+```
+{
+    "jsonrpc": "2.0",
+    "result": {
+        "apy":0.029450359762913332,
+        "period":46
+    },
+    "id": 1
+}```
