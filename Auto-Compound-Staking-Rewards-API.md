@@ -94,7 +94,7 @@ On error the websocket will return a response that includes a dispatch error of 
 
 ## Querying for an Optimal Auto-Compounding Time
 
-An RPC call is provided to perform a calculation to provide the period of time in days that maximizes APY given a user's principal and target collator.  Access to this RPC via API is not currently available in the UI but can be called manually.
+An RPC call is provided to perform a calculation to return the period of time in days that maximizes APY given a user's principal and target collator.  Access to this RPC via API is not currently available in the UI but can be called manually.
 
 Module: **AutomationTime**
 Method: **calculateOptimalAutostaking**
