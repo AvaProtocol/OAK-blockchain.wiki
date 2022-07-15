@@ -103,6 +103,7 @@ Method: **calculateOptimalAutostaking**
 Args:
 * **principal**: An integer balance (in Planck); the initial balance a user wishes to stake.
 * **collator**: The account id of the target collator
+
 Results:
 * **period**: An integer number of days; how often restaking is optimal for the given parameters 
 * **apy**: A decimal APY.
