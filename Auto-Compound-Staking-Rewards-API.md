@@ -97,13 +97,16 @@ On error the websocket will return a response that includes a dispatch error of 
 An RPC call is provided to perform a calculation to return the period of time in days that maximizes APY given a user's principal and target collator.  Access to this RPC via API is not currently available in the UI but can be called manually.
 
 Module: **AutomationTime**
+
 Method: **calculateOptimalAutostaking**
+
 Args:
 * **principal**: An integer balance (in Planck); the initial balance a user wishes to stake.
 * **collator**: The account id of the target collator
 Results:
 * **period**: An integer number of days; how often restaking is optimal for the given parameters 
 * **apy**: A decimal APY.
+
 Example Response:
 ```
 {
