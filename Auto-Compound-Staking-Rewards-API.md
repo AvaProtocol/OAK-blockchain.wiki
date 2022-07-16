@@ -119,3 +119,16 @@ Example Response:
     "id": 1
 }
 ```
+
+## Events
+
+- AutomationTime.TaskScheduled { who: AccountId, task_id: Hash }
+  - The task was successfully scheduled (or rescheduled)
+- AutomationTime.TaskCancelled { who: AccountId, task_id: Hash }
+  - The task was successfully cancelled
+- AutomationTime.SuccessfullyAutoCompoundedDelegatorStake { task_id: Hash, amount: Balance }
+  - The user's delegation was increased by `amount`
+- AutomationTime.AutoCompoundDelegatorStakeFailed { task_id: Hash, error_message: String, error: DispatchError }
+  - The task failed with the specified error
+- ParachainStaking.DelegationIncreased { delegator: AccountId, candidate: AccountId, amount: Balance }
+  - The user's delegation was increased by the specified `amount`
