@@ -126,6 +126,8 @@ Example Response:
   - The task was successfully scheduled (or rescheduled)
 - AutomationTime.TaskCancelled { who: AccountId, task_id: Hash }
   - The task was successfully cancelled
+- AutomationTime.TaskMissed { who: AccountId, task_id: Hash, execution_time: UnixTime }
+  - The task could not be performed at the scheduled time
 - AutomationTime.SuccessfullyAutoCompoundedDelegatorStake { task_id: Hash, amount: Balance }
   - The user's delegation was increased by `amount`
 - AutomationTime.AutoCompoundDelegatorStakeFailed { task_id: Hash, error_message: String, error: DispatchError }
