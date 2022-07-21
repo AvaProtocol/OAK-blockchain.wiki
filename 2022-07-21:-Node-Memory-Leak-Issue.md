@@ -2,7 +2,7 @@
 The OAK team observed significant RAM growth on our nodes (collator and boot). We believe it's an issue with the upgrade to the polkadot client 0.9.23, specifically https://github.com/paritytech/substrate/issues/11604. 
 
 ## Timeline
-(In PST or UTC-7)
+(In PST or UTC-7)\
 0900: Begin upgrading nodes from 1.4.0 binary to 1.5.0\
 1015: Runtime upgrade started\
 1118: Runtime upgrade occurred for Turing Network\
@@ -29,11 +29,11 @@ We noticed that the cumulus version with 0.9.24 had beefy disabled. https://gith
 2. Upgrade to 0.9.26 for the OAK-blockchain. The problem with this is our dependency with the moonbeam's parachain staking. Specifically waiting on this PR: https://github.com/PureStake/moonbeam/pull/1699 
 3. Cherry-pick clients related to the beefy disable change. The dependency graph was too vast.
 
-## Short-term
+## Short-term Mitigation
 Rolling nodes back to 1.4.0. The collators must remain in 1.4.0. This seems to mitigate the leak, and we're not seeing much growth for RAM, but the OAK team will continue to monitor. 
 
 
-## Long-term
+## Long-term Mitigation
 1. Kusama upgrade to 0.9.26 client might mitigate this issue. https://kusama.polkassembly.io/referendum/216 This will happen on Tuesday July 26 (per governance). Once the governance proposal has passed we will test the 1.5.0 turing client to evaluate if the memory leak still presents an issue. It's unclear whether this will fix the problem; however, the issue was not seen on Rococo (already on the 0.9.26 client).
 
 2. We will upgrade the turing client to use polkadot-v0.9.26. This is a bit more complicated to expedite given dependencies to other projects, specifically moonbeam's parachain-staking.
