@@ -2,7 +2,7 @@
 The OAK team observed significant RAM growth on our nodes (collator and boot). We believe it's an issue with the upgrade to the polkadot client 0.9.23, specifically https://github.com/paritytech/substrate/issues/11604. 
 
 ## Timeline
-(In PST or UTC-7)\
+(In PST or UTC-7)
 0900: Begin upgrading nodes from 1.4.0 binary to 1.5.0\
 1015: Runtime upgrade started\
 1118: Runtime upgrade occurred for Turing Network\
