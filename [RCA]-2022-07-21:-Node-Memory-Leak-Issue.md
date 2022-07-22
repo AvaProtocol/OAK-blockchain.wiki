@@ -43,5 +43,6 @@ Rolling nodes back to 1.4.0. The collators must remain in 1.4.0. This seems to m
 4. Figure out how to test / deploy, while observing issues in Turing Staging first.
 
 ## Other references
-Moonbeam cherry-picked this: https://github.com/PureStake/moonbeam/pull/1679
-Issues flagged on polkadot: https://github.com/paritytech/polkadot/issues/5804
+Moonbeam cherry-picked this: https://github.com/PureStake/moonbeam/pull/1679 \
+Issues flagged on polkadot: https://github.com/paritytech/polkadot/issues/5804 \ 
+According to a collator, Shiden also encountered this issue and had to rollback the node \
