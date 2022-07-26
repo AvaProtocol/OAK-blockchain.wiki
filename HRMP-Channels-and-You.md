@@ -148,13 +148,13 @@ Now of course in order to accept a channel the target chain will need to request
 ### Relay Chain Specific Configuration
 
 **Rococo**
-
+```
 proposedMaxCapacity: 1,000
 proposedMaxMessageSize: 1,024,000
 hrmpSenderDeposit: 0
 hrmpRecipientDeposit: 0
 tokenDecimals: 12
-
+```
 
 **Kusama**
 ```
