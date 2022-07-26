@@ -132,7 +132,9 @@ Example Response:
   - The task could not be performed at the scheduled time
 - AutomationTime.SuccessfullyAutoCompoundedDelegatorStake { task_id: Hash, amount: Balance }
   - The user's delegation was increased by `amount`
+  - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0x485624b3c61626e8f9b7d3dadb168f3b67aa05b8290b2562c836a27643f7427c)
 - AutomationTime.AutoCompoundDelegatorStakeFailed { task_id: Hash, error_message: String, error: DispatchError }
   - The task failed with the specified error
 - ParachainStaking.DelegationIncreased { delegator: AccountId, candidate: AccountId, amount: Balance }
   - The user's delegation was increased by the specified `amount`
+  - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0x485624b3c61626e8f9b7d3dadb168f3b67aa05b8290b2562c836a27643f7427c)
