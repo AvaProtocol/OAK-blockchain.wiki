@@ -96,7 +96,7 @@ message: XcmVersionedXcm
 }
 ```
 
-This is the extrinsic you will need to use on your chain in order to execute both extrinsics on the Relay chain. You will just need to swap out `call.encoded` for the `Transact` instruction. Note that the funds used to pay for the fees are taken from the soverign account on the Relay chain. This means you will need to fund that account appropiately before making these calls. Additionally, some Relay chains will lock tokens on your soverign account for each HRMP channel opened.
+This is the extrinsic you will need to use on your chain in order to execute both extrinsics on the Relay chain. You will just need to swap out `call.encoded` for the `Transact` instruction. Note that the funds used to pay for the fees are taken from the sovereign account on the Relay chain. This means you will need to fund that account appropriately before making these calls. Additionally, some Relay chains will lock tokens on your sovereign account for each HRMP channel opened.
 
 
 Now let's talk about those encoded calls. In order to get the encoded call you will want to setup the extrinsic using the Polkadot.js UI on the Relay chain. You will then copy the `encoded call data`. Below are examples of the two extrinsics with helpful comments.
@@ -124,7 +124,7 @@ sender: 2,001 //The paraId of the target chain.
 ```
 
 
-Now all you need to do is use the top extrinsic on your chain with the encoded calls from the bottom extrinsics! You can see if the extrinsic worked by checking the events on the Relay chain. Here is an example event from reqeusting a channel.
+Now all you need to do is use the top extrinsic on your chain with the encoded calls from the bottom extrinsics! You can see if the extrinsic worked by checking the events on the Relay chain. Here is an example event from requesting a channel.
 
 ```
 hrmp.OpenChannelRequested
