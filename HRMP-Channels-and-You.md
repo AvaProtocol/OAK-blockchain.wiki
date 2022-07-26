@@ -159,15 +159,23 @@ tokenDecimals: 12
 **Kusama**
 
 proposedMaxCapacity: 1,000
+
 proposedMaxMessageSize: 1,024,000
+
 hrmpSenderDeposit: 5,000,000,000,000
+
 hrmpRecipientDeposit: 5,000,000,000,000
+
 tokenDecimals: 12
 
 **Polkadot**
 
 proposedMaxCapacity: 1,000
+
 proposedMaxMessageSize: 1,024,000
+
 hrmpSenderDeposit: 100,000,000,000
+
 hrmpRecipientDeposit: 100,000,000,000
+
 tokenDecimals: 10
