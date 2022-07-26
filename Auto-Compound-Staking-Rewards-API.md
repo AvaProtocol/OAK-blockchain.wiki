@@ -124,6 +124,7 @@ Example Response:
 
 - AutomationTime.TaskScheduled { who: AccountId, task_id: Hash }
   - The task was successfully scheduled (or rescheduled)
+  - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0x15e3fe60dbe1e591126e49f654875d0ca80b82b3453f1fed18989c73cd7a81ee)
 - AutomationTime.TaskCancelled { who: AccountId, task_id: Hash }
   - The task was successfully cancelled
   - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0xd67080c178efc30870f02b01b9100928736aa0e6624eaaa125c69ff409598514)
