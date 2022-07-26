@@ -85,7 +85,7 @@ message: XcmVersionedXcm
             X1: {
               AccountId32: {
                 network: Any
-                id: 0x004df6aeb14c73ef5cd2c57d9028afc402c4f101a8917bbb6cd19407c8bf8307 //This is the sovereign account for your chain on the Relay chain.
+                id: HFNjVF9ETyDVd123123rzyZdUKbcF3GesGXttHKF9escAvndW5e //This is the parachain sovereign account for your chain on the Relay chain.
               }
             }
           }
@@ -175,4 +175,5 @@ tokenDecimals: 10
 ```
 
 ### Turing Network
-`AccountId32:` `0x7061726142080000000000000000000000000000000000000000000000000000`
+Encoded account: `0x7061726142080000000000000000000000000000000000000000000000000000`\
+[Example Kusama call from Turing](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing.oak.tech#/extrinsics/decode/0x29000101000214000400000000070088526a741300000000070088526a7400060003005ed0b2183c01dc070000140d010004000101007061726142080000000000000000000000000000000000000000000000000000)
