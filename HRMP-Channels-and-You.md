@@ -72,7 +72,7 @@ message: XcmVersionedXcm
         }
       }
     }
-    RefundSurplus //This instruction collects the tokens we withdrew that were not needed for fees.
+    RefundSurplus, //This instruction collects the tokens we withdrew that were not needed for fees.
     {
       DepositAsset: { //This instruction refunds the unused tokens to our account.
         assets: {
@@ -173,3 +173,6 @@ hrmpSenderDeposit: 100,000,000,000
 hrmpRecipientDeposit: 100,000,000,000
 tokenDecimals: 10
 ```
+
+### Turing Network
+`AccountId32:` `0x7061726142080000000000000000000000000000000000000000000000000000`
