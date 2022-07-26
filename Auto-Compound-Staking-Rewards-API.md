@@ -126,6 +126,7 @@ Example Response:
   - The task was successfully scheduled (or rescheduled)
 - AutomationTime.TaskCancelled { who: AccountId, task_id: Hash }
   - The task was successfully cancelled
+  - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0xd67080c178efc30870f02b01b9100928736aa0e6624eaaa125c69ff409598514)
 - AutomationTime.TaskMissed { who: AccountId, task_id: Hash, execution_time: UnixTime }
   - The task could not be performed at the scheduled time
 - AutomationTime.SuccessfullyAutoCompoundedDelegatorStake { task_id: Hash, amount: Balance }
