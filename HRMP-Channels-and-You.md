@@ -150,7 +150,7 @@ Now of course in order to accept a channel the target chain will need to request
 **Rococo**
 ```
 proposedMaxCapacity: 1,000
-proposedMaxMessageSize: 1,024,000
+proposedMaxMessageSize: 102,400
 hrmpSenderDeposit: 0
 hrmpRecipientDeposit: 0
 tokenDecimals: 12
@@ -159,7 +159,7 @@ tokenDecimals: 12
 **Kusama**
 ```
 proposedMaxCapacity: 1,000
-proposedMaxMessageSize: 1,024,000
+proposedMaxMessageSize: 102,400
 hrmpSenderDeposit: 5,000,000,000,000
 hrmpRecipientDeposit: 5,000,000,000,000
 tokenDecimals: 12
@@ -168,7 +168,7 @@ tokenDecimals: 12
 **Polkadot**
 ```
 proposedMaxCapacity: 1,000
-proposedMaxMessageSize: 1,024,000
+proposedMaxMessageSize: 102,400
 hrmpSenderDeposit: 100,000,000,000
 hrmpRecipientDeposit: 100,000,000,000
 tokenDecimals: 10
