@@ -135,6 +135,7 @@ Example Response:
   - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0x485624b3c61626e8f9b7d3dadb168f3b67aa05b8290b2562c836a27643f7427c)
 - AutomationTime.AutoCompoundDelegatorStakeFailed { task_id: Hash, error_message: String, error: DispatchError }
   - The task failed with the specified error
+  - [Example Event](https://turing.subscan.io/extrinsic/852564-0?event=852564-0)
 - ParachainStaking.DelegationIncreased { delegator: AccountId, candidate: AccountId, amount: Balance }
   - The user's delegation was increased by the specified `amount`
   - [Example block with event](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing-staging.oak.tech#/explorer/query/0x485624b3c61626e8f9b7d3dadb168f3b67aa05b8290b2562c836a27643f7427c)
