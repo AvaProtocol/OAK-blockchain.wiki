@@ -174,6 +174,9 @@ hrmpRecipientDeposit: 100,000,000,000
 tokenDecimals: 10
 ```
 
+### Turing Staging
+Parachain sovereign account: 5Ec4AhNzVAVwDR54oqgWQ5YSoPbxXathSrQqTmqkF5o7xe6y
+
 ### Turing Network
 Encoded account: `0x7061726142080000000000000000000000000000000000000000000000000000`\
 [Turing open channel call](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.turing.oak.tech#/extrinsics/decode/0x29000101000214000400000000070088526a741300000000070088526a7400060003005ed0b2183c01dc070000140d010004000101007061726142080000000000000000000000000000000000000000000000000000) - do this call but from the sudo tab or via governance.
