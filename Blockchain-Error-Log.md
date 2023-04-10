@@ -126,14 +126,3 @@ WASM backtrace:
     3: 0x1ca325 - <unknown>!frame_executive::Executive<System,Block,Context,UnsignedValidator,AllPalletsWithSystem,COnRuntimeUpgrade>::execute_block::h83b441af8f66ac73
     4: 0xc3088 - <unknown>!Core_execute_block
 ```
-Research:
-* It seems like, for various reasons (currently a bad implementation of execution-state caching, I believe, but other things could also trigger the same problem in the future), a node can get stuck in an invalid state without being aware of it — where it thinks all its preconditions hold, but they don't, such that when it goes to execute a block, it hits a WASM panic about "unreachable instruction executed", fails block processing, gets told by the network that the given block is still the consensus block, tries to execute it again, panics, fails, etc. https://github.com/paritytech/substrate/issues/11101
-* Monitoring: Looks like it was introduced in this client version https://github.com/paritytech/polkadot/releases/tag/v0.9.17-rc4
-* Monitoring: We should wait for a few releases until people have upgraded their clients (so that the new required host function is available) and then switch this feature on. Expected enablement is 0.9.19. https://github.com/paritytech/polkadot/issues/4885
-* Likely issue: currently a bad implementation of execution-state caching
-* I know there are other workarounds for this specific problem (disabling the execution state cache entirely for now, I believe) but 1. these workarounds make execution a lot slower, potentially to the point of being unable to stay in sync; and 2. in the future, other problems could also cause in-memory state corruption in the same way.
-* As the name suggests, it sets the size of the state cache. There are bugs in it. Just run with --state-cache-size 0 for now. Nodes will just be a little bit slower on import. https://github.com/paritytech/substrate/issues/9697
-( This issue sure is common. We should run an experiment to see if setting it to 0 helps.
-* Moonbeam sets theirs to 1 (formerly 4). https://docs.moonbeam.network/node-operators/networks/run-a-node/docker/
-* No solution yet. Now it's mitigated by restarting every time it got stuck. You can also try to add --state-cache-size 0 to the node cli. It's reported to be helpful but we cannot confirm. From November 2021: https://github.com/Phala-Network/phala-blockchain/issues/551
-* bkchr is working on a solution: https://github.com/paritytech/substrate/issues/9770. I'm still slogging through reading this, but I've subscribed to many of these issues at this point. It seems like many other teams are encountering it. I also looked through some popular projects in Kusama and they have state cache of 0 in telemetry. Which is confusing since moonriver has 1 in their docs, but 0 in telemetry.
