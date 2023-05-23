@@ -1,3 +1,5 @@
+# [RCA] 2022 07 21: Node Memory Leak Issue
+
 ## Summary
 The OAK team observed significant RAM growth on our nodes (collator and boot). We believe it's an issue with the upgrade to the polkadot client 0.9.23, specifically https://github.com/paritytech/substrate/issues/11604. 
 
